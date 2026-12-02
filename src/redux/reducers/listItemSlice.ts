@@ -11,11 +11,13 @@ export interface ShoppingItem {
 export interface ItemState {
   items: ShoppingItem[]
   loaded: boolean
+  message: string
 }
 
 const initialState: ItemState = {
   items: [],
   loaded: false,
+  message: '',
 }
 
 export const listItemSlice = createSlice({
@@ -34,6 +36,7 @@ export const listItemSlice = createSlice({
         quantity: action.payload.quantity,
         checked: false,
       })
+      state.message = action.payload.name + ' was added.'
     },
 
     editItem: (state, action: PayloadAction<{ id: string; name: string; quantity: number }>) => {
@@ -41,10 +44,15 @@ export const listItemSlice = createSlice({
       if (item) {
         item.name = action.payload.name
         item.quantity = action.payload.quantity
+        state.message = item.name + ' was updated.'
       }
     },
 
     deleteItem: (state, action: PayloadAction<string>) => {
+      const item = state.items.find((i) => i.id === action.payload)
+      if (item) {
+        state.message = item.name + ' was deleted.'
+      }
       state.items = state.items.filter((i) => i.id !== action.payload)
     },
 
@@ -54,8 +62,12 @@ export const listItemSlice = createSlice({
         item.checked = !item.checked
       }
     },
+
+    clearMessage: (state) => {
+      state.message = ''
+    },
   },
 })
 
-export const { setItems, addItem, editItem, deleteItem, toggleItem } = listItemSlice.actions
+export const { setItems, addItem, editItem, deleteItem, toggleItem, clearMessage } = listItemSlice.actions
 export default listItemSlice.reducer
