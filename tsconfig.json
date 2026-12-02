@@ -16,5 +16,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "redux/reducers/listSlice.ts.ts", "store.ts"  ]
+, "src/redux/reducers/listSlice.ts", "store.ts"  ]
 }

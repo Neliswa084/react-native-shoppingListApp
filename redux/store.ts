@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit'
-import listReducer from '../redux/reducers/listSlice.ts'
+import listReducer from './reducers/listSlice'
 
 const store = configureStore({
   reducer: {
