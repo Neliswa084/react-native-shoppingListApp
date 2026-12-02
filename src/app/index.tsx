@@ -1,17 +1,13 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Text, View } from 'react-native'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../redux/store'
 
 export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
-  );
-}
+  const lists = useSelector((state: RootState) => state.list.lists)
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text>Lists in store: {lists.length}</Text>
+    </View>
+  )
+}
