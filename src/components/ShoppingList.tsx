@@ -1,13 +1,24 @@
+import { useEffect } from 'react'
 import { View, Text, FlatList, StyleSheet } from 'react-native'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import type { RootState } from '../redux/store'
+import { clearMessage } from '../redux/reducers/listItemSlice'
 import ItemForm from './ItemForm'
 import ItemRow from './ItemRow'
 import { colors } from '../theme'
 
 export default function ShoppingList() {
+  const dispatch = useDispatch()
   const items = useSelector((state: RootState) => state.listItem.items)
+  const message = useSelector((state: RootState) => state.listItem.message)
   const bought = items.filter((i) => i.checked).length
+
+  // hide the message after 2 seconds
+  useEffect(() => {
+    if (!message) return
+    const timer = setTimeout(() => dispatch(clearMessage()), 2000)
+    return () => clearTimeout(timer)
+  }, [message])
 
   return (
     <View style={styles.container}>
@@ -15,6 +26,12 @@ export default function ShoppingList() {
       <Text style={styles.count}>
         {bought} of {items.length} bought
       </Text>
+
+      {message ? (
+        <View style={styles.banner}>
+          <Text style={styles.bannerText}>{message}</Text>
+        </View>
+      ) : null}
 
       <ItemForm />
 
@@ -33,7 +50,14 @@ export default function ShoppingList() {
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 24, backgroundColor: colors.background },
   title: { fontSize: 26, fontWeight: '700', color: colors.text },
-  count: { fontSize: 14, color: colors.grey, marginTop: 2, marginBottom: 20 },
+  count: { fontSize: 14, color: colors.grey, marginTop: 2, marginBottom: 14 },
+  banner: {
+    backgroundColor: colors.soft,
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 14,
+  },
+  bannerText: { color: colors.main, fontSize: 14 },
   list: { marginTop: 20 },
   empty: { textAlign: 'center', color: colors.grey },
 })
